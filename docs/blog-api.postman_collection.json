@@ -1,0 +1,1365 @@
+{
+  "info": {
+    "name": "Blog API — Homework 4",
+    "description": "Postman collection for Homework 4: users/JWT, blog endpoints, comments, and error checks. Set base_url, category_slug, category_id, and tag_ids to match your local database. Login captures JWT tokens from response headers.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refresh_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "post_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "category_slug",
+      "value": "django",
+      "type": "string"
+    },
+    {
+      "key": "category_id",
+      "value": "2",
+      "type": "string"
+    },
+    {
+      "key": "tag_ids",
+      "value": "[1,5]",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 — Users and JWT",
+      "item": [
+        {
+          "name": "Register user",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/auths/v1/users/register",
+            "description": "Expected 201. Password must not appear in response.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student1@example.com\",\n  \"first_name\": \"Student\",\n  \"last_name\": \"One\",\n  \"password\": \"UseAValidPassword123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample response (illustrative)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "{{base_url}}/api/auths/v1/users/register",
+                "description": "Expected 201. Password must not appear in response.",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"student1@example.com\",\n  \"first_name\": \"Student\",\n  \"last_name\": \"One\",\n  \"password\": \"UseAValidPassword123!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 21,\n  \"email\": \"student1@example.com\",\n  \"first_name\": \"Student\",\n  \"last_name\": \"One\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/auths/v1/users/login",
+            "description": "Expected 200. Captures X-Access-Token and X-Refresh-Token from response headers.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student1@example.com\",\n  \"password\": \"UseAValidPassword123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "const access = pm.response.headers.get(\"X-Access-Token\");",
+                  "const refresh = pm.response.headers.get(\"X-Refresh-Token\");",
+                  "if (access) pm.collectionVariables.set(\"access_token\", access);",
+                  "if (refresh) pm.collectionVariables.set(\"refresh_token\", refresh);"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response (illustrative)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "{{base_url}}/api/auths/v1/users/login",
+                "description": "Expected 200. Captures X-Access-Token and X-Refresh-Token from response headers.",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"student1@example.com\",\n  \"password\": \"UseAValidPassword123!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "text"
+                },
+                {
+                  "key": "X-Access-Token",
+                  "value": "<access token returned by API>",
+                  "type": "text"
+                },
+                {
+                  "key": "X-Refresh-Token",
+                  "value": "<refresh token returned by API>",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 21,\n  \"email\": \"student1@example.com\",\n  \"first_name\": \"Student\",\n  \"last_name\": \"One\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Refresh access token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/auths/v1/token/refresh",
+            "description": "Expected 200. Captures new X-Access-Token.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh\": \"{{refresh_token}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "const access = pm.response.headers.get(\"X-Access-Token\");",
+                  "if (access) pm.collectionVariables.set(\"access_token\", access);"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response (illustrative)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "{{base_url}}/api/auths/v1/token/refresh",
+                "description": "Expected 200. Captures new X-Access-Token.",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"refresh\": \"{{refresh_token}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "text"
+                },
+                {
+                  "key": "X-Access-Token",
+                  "value": "<new access token returned by API>",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{}"
+            }
+          ]
+        },
+        {
+          "name": "Get my profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/auths/v1/users/me",
+            "description": "Expected 200. Uses collection Bearer Token."
+          },
+          "response": [
+            {
+              "name": "Sample response (illustrative)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/auths/v1/users/me",
+                "description": "Expected 200. Uses collection Bearer Token."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 21,\n  \"email\": \"student1@example.com\",\n  \"first_name\": \"Student\",\n  \"last_name\": \"One\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Patch my profile",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/auths/v1/users/me",
+            "description": "Expected 200. Only first_name and last_name should change.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Student\",\n  \"last_name\": \"Updated\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample response (illustrative)",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "{{base_url}}/api/auths/v1/users/me",
+                "description": "Expected 200. Only first_name and last_name should change.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"first_name\": \"Student\",\n  \"last_name\": \"Updated\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 21,\n  \"email\": \"student1@example.com\",\n  \"first_name\": \"Student\",\n  \"last_name\": \"Updated\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 — Read blog",
+      "item": [
+        {
+          "name": "List categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/blog/v1/categories",
+            "description": "Expected 200. Sorted A to Z.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Sample response (illustrative)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/blog/v1/categories",
+                "description": "Expected 200. Sorted A to Z.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 2,\n    \"name\": \"Django\",\n    \"slug\": \"django\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "List tags",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/blog/v1/tags",
+            "description": "Expected 200. Sorted A to Z.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Sample response (illustrative)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/blog/v1/tags",
+                "description": "Expected 200. Sorted A to Z.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 1,\n    \"name\": \"API\",\n    \"slug\": \"api\"\n  },\n  {\n    \"id\": 5,\n    \"name\": \"ORM\",\n    \"slug\": \"orm\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "List published posts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/blog/v1/posts",
+            "description": "Expected 200. Published posts, newest first, 10 per page.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Sample response (illustrative)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/blog/v1/posts",
+                "description": "Expected 200. Published posts, newest first, 10 per page.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"count\": 1,\n  \"next\": null,\n  \"previous\": null,\n  \"results\": [\n    {\n      \"id\": 22,\n      \"title\": \"My first API post\",\n      \"slug\": \"my-first-api-post\",\n      \"author\": {\n        \"id\": 21,\n        \"first_name\": \"Student\",\n        \"last_name\": \"One\"\n      },\n      \"category\": {\n        \"id\": 2,\n        \"name\": \"Django\",\n        \"slug\": \"django\"\n      },\n      \"tags\": [\n        {\n          \"id\": 1,\n          \"name\": \"API\",\n          \"slug\": \"api\"\n        },\n        {\n          \"id\": 5,\n          \"name\": \"ORM\",\n          \"slug\": \"orm\"\n        }\n      ],\n      \"comments_count\": 0,\n      \"created_at\": \"2026-11-29T17:00:00Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "List posts — page 2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/blog/v1/posts?page=2",
+            "description": "Expected 200. Checks pagination.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Sample response (illustrative)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/blog/v1/posts?page=2",
+                "description": "Expected 200. Checks pagination.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"count\": 1,\n  \"next\": null,\n  \"previous\": \"http://127.0.0.1:8000/api/blog/v1/posts\",\n  \"results\": [\n    {\n      \"id\": 22,\n      \"title\": \"My first API post\",\n      \"slug\": \"my-first-api-post\",\n      \"author\": {\n        \"id\": 21,\n        \"first_name\": \"Student\",\n        \"last_name\": \"One\"\n      },\n      \"category\": {\n        \"id\": 2,\n        \"name\": \"Django\",\n        \"slug\": \"django\"\n      },\n      \"tags\": [\n        {\n          \"id\": 1,\n          \"name\": \"API\",\n          \"slug\": \"api\"\n        },\n        {\n          \"id\": 5,\n          \"name\": \"ORM\",\n          \"slug\": \"orm\"\n        }\n      ],\n      \"comments_count\": 0,\n      \"created_at\": \"2026-11-29T17:00:00Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Filter posts by category slug",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/blog/v1/posts?category={{category_slug}}",
+            "description": "Expected 200. Set category_slug to an existing slug; an unknown slug returns an empty results list.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Sample response (illustrative)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/blog/v1/posts?category={{category_slug}}",
+                "description": "Expected 200. Set category_slug to an existing slug; an unknown slug returns an empty results list.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"count\": 1,\n  \"next\": null,\n  \"previous\": null,\n  \"results\": [\n    {\n      \"id\": 22,\n      \"title\": \"My first API post\",\n      \"slug\": \"my-first-api-post\",\n      \"author\": {\n        \"id\": 21,\n        \"first_name\": \"Student\",\n        \"last_name\": \"One\"\n      },\n      \"category\": {\n        \"id\": 2,\n        \"name\": \"Django\",\n        \"slug\": \"django\"\n      },\n      \"tags\": [\n        {\n          \"id\": 1,\n          \"name\": \"API\",\n          \"slug\": \"api\"\n        },\n        {\n          \"id\": 5,\n          \"name\": \"ORM\",\n          \"slug\": \"orm\"\n        }\n      ],\n      \"comments_count\": 0,\n      \"created_at\": \"2026-11-29T17:00:00Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get one post",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/blog/v1/posts/{{post_id}}",
+            "description": "Expected 200 for a published post. post_id is set by Create published post.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Sample response (illustrative)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/blog/v1/posts/{{post_id}}",
+                "description": "Expected 200 for a published post. post_id is set by Create published post.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 22,\n  \"title\": \"My first API post\",\n  \"slug\": \"my-first-api-post\",\n  \"body\": \"Text of the post.\",\n  \"author\": {\n    \"id\": 21,\n    \"first_name\": \"Student\",\n    \"last_name\": \"One\"\n  },\n  \"category\": {\n    \"id\": 2,\n    \"name\": \"Django\",\n    \"slug\": \"django\"\n  },\n  \"tags\": [\n    {\n      \"id\": 1,\n      \"name\": \"API\",\n      \"slug\": \"api\"\n    },\n    {\n      \"id\": 5,\n      \"name\": \"ORM\",\n      \"slug\": \"orm\"\n    }\n  ],\n  \"status\": \"published\",\n  \"comments_count\": 0,\n  \"created_at\": \"2026-11-29T17:00:00Z\",\n  \"updated_at\": \"2026-11-29T17:00:00Z\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 — Write posts",
+      "item": [
+        {
+          "name": "Create published post",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/blog/v1/posts",
+            "description": "Expected 201. Set category_id and tag_ids to IDs in your database. Captures returned id as post_id.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"My first API post\",\n  \"body\": \"Text of the post.\",\n  \"category\": {{category_id}},\n  \"tags\": {{tag_ids}},\n  \"status\": \"published\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+                  "try { const data = pm.response.json(); if (data.id !== undefined) pm.collectionVariables.set(\"post_id\", String(data.id)); } catch (e) {}"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Sample response (illustrative)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "{{base_url}}/api/blog/v1/posts",
+                "description": "Expected 201. Set category_id and tag_ids to IDs in your database. Captures returned id as post_id.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"My first API post\",\n  \"body\": \"Text of the post.\",\n  \"category\": {{category_id}},\n  \"tags\": {{tag_ids}},\n  \"status\": \"published\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 22,\n  \"title\": \"My first API post\",\n  \"slug\": \"my-first-api-post\",\n  \"body\": \"Text of the post.\",\n  \"author\": {\n    \"id\": 21,\n    \"first_name\": \"Student\",\n    \"last_name\": \"One\"\n  },\n  \"category\": {\n    \"id\": 2,\n    \"name\": \"Django\",\n    \"slug\": \"django\"\n  },\n  \"tags\": [\n    {\n      \"id\": 1,\n      \"name\": \"API\",\n      \"slug\": \"api\"\n    },\n    {\n      \"id\": 5,\n      \"name\": \"ORM\",\n      \"slug\": \"orm\"\n    }\n  ],\n  \"status\": \"published\",\n  \"comments_count\": 0,\n  \"created_at\": \"2026-11-29T17:00:00Z\",\n  \"updated_at\": \"2026-11-29T17:00:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create draft",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/blog/v1/posts",
+            "description": "Expected 201. A different user should get 404 when reading this draft.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"My API draft\",\n  \"body\": \"Draft body.\",\n  \"status\": \"draft\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample response (illustrative)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "{{base_url}}/api/blog/v1/posts",
+                "description": "Expected 201. A different user should get 404 when reading this draft.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"My API draft\",\n  \"body\": \"Draft body.\",\n  \"status\": \"draft\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 23,\n  \"title\": \"My API draft\",\n  \"slug\": \"my-api-draft\",\n  \"body\": \"Draft body.\",\n  \"author\": {\n    \"id\": 21,\n    \"first_name\": \"Student\",\n    \"last_name\": \"One\"\n  },\n  \"category\": {\n    \"id\": 2,\n    \"name\": \"Django\",\n    \"slug\": \"django\"\n  },\n  \"tags\": [\n    {\n      \"id\": 1,\n      \"name\": \"API\",\n      \"slug\": \"api\"\n    },\n    {\n      \"id\": 5,\n      \"name\": \"ORM\",\n      \"slug\": \"orm\"\n    }\n  ],\n  \"status\": \"draft\",\n  \"comments_count\": 0,\n  \"created_at\": \"2026-11-29T17:00:00Z\",\n  \"updated_at\": \"2026-11-29T17:00:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Patch my post",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/blog/v1/posts/{{post_id}}",
+            "description": "Expected 200. Only the author can patch; slug stays unchanged.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated API post\",\n  \"body\": \"Updated text.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample response (illustrative)",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "{{base_url}}/api/blog/v1/posts/{{post_id}}",
+                "description": "Expected 200. Only the author can patch; slug stays unchanged.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Updated API post\",\n  \"body\": \"Updated text.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 22,\n  \"title\": \"Updated API post\",\n  \"slug\": \"my-first-api-post\",\n  \"body\": \"Updated text.\",\n  \"author\": {\n    \"id\": 21,\n    \"first_name\": \"Student\",\n    \"last_name\": \"One\"\n  },\n  \"category\": {\n    \"id\": 2,\n    \"name\": \"Django\",\n    \"slug\": \"django\"\n  },\n  \"tags\": [\n    {\n      \"id\": 1,\n      \"name\": \"API\",\n      \"slug\": \"api\"\n    },\n    {\n      \"id\": 5,\n      \"name\": \"ORM\",\n      \"slug\": \"orm\"\n    }\n  ],\n  \"status\": \"published\",\n  \"comments_count\": 0,\n  \"created_at\": \"2026-11-29T17:00:00Z\",\n  \"updated_at\": \"2026-11-29T17:00:00Z\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 — Comments",
+      "item": [
+        {
+          "name": "List comments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/blog/v1/posts/{{post_id}}/comments",
+            "description": "Expected 200 for a published post. Oldest first.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Sample response (illustrative)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/blog/v1/posts/{{post_id}}/comments",
+                "description": "Expected 200 for a published post. Oldest first.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 81,\n    \"author\": {\n      \"id\": 21,\n      \"first_name\": \"Student\",\n      \"last_name\": \"One\"\n    },\n    \"body\": \"Great post!\",\n    \"created_at\": \"2026-11-29T17:05:00Z\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Create comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/blog/v1/posts/{{post_id}}/comments",
+            "description": "Expected 201. Check the Celery worker terminal for the email task.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"body\": \"Great post!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample response (illustrative)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "{{base_url}}/api/blog/v1/posts/{{post_id}}/comments",
+                "description": "Expected 201. Check the Celery worker terminal for the email task.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"body\": \"Great post!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 81,\n  \"author\": {\n    \"id\": 21,\n    \"first_name\": \"Student\",\n    \"last_name\": \"One\"\n  },\n  \"body\": \"Great post!\",\n  \"created_at\": \"2026-11-29T17:05:00Z\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 — Delete post",
+      "item": [
+        {
+          "name": "Delete my post",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/api/blog/v1/posts/{{post_id}}",
+            "description": "Expected 204. Run after testing post detail and comments."
+          },
+          "response": [
+            {
+              "name": "Sample response (illustrative)",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": "{{base_url}}/api/blog/v1/posts/{{post_id}}",
+                "description": "Expected 204. Run after testing post detail and comments."
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "none",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06 — Error checks",
+      "item": [
+        {
+          "name": "Register duplicate email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/auths/v1/users/register",
+            "description": "Expected 400 after Register user succeeds.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student1@example.com\",\n  \"first_name\": \"Student\",\n  \"last_name\": \"One\",\n  \"password\": \"UseAValidPassword123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample response (illustrative)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "{{base_url}}/api/auths/v1/users/register",
+                "description": "Expected 400 after Register user succeeds.",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"student1@example.com\",\n  \"first_name\": \"Student\",\n  \"last_name\": \"One\",\n  \"password\": \"UseAValidPassword123!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"email\": [\n    \"A user with this email already exists.\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Register weak password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/auths/v1/users/register",
+            "description": "Expected 400 with password validator messages.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"weak-password@example.com\",\n  \"first_name\": \"Weak\",\n  \"last_name\": \"Password\",\n  \"password\": \"12345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample response (illustrative)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "{{base_url}}/api/auths/v1/users/register",
+                "description": "Expected 400 with password validator messages.",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"weak-password@example.com\",\n  \"first_name\": \"Weak\",\n  \"last_name\": \"Password\",\n  \"password\": \"12345678\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"password\": [\n    \"Password validation failed.\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login with wrong password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/auths/v1/users/login",
+            "description": "Expected 400 with one generic message: \"Invalid email or password.\"",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student1@example.com\",\n  \"password\": \"WrongPassword123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample response (illustrative)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "{{base_url}}/api/auths/v1/users/login",
+                "description": "Expected 400 with one generic message: \"Invalid email or password.\"",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"student1@example.com\",\n  \"password\": \"WrongPassword123!\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"detail\": \"Invalid email or password.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get profile without token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/auths/v1/users/me",
+            "description": "Expected 401.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Sample response (illustrative)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/auths/v1/users/me",
+                "description": "Expected 401.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"detail\": \"Authentication credentials were not provided.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create post with empty title",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": "{{base_url}}/api/blog/v1/posts",
+            "description": "Expected 400. Uses Bearer Token.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"\",\n  \"body\": \"Invalid post body.\",\n  \"status\": \"published\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample response (illustrative)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": "{{base_url}}/api/blog/v1/posts",
+                "description": "Expected 400. Uses Bearer Token.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"\",\n  \"body\": \"Invalid post body.\",\n  \"status\": \"published\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"title\": [\n    \"This field may not be blank.\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Request non-numeric post id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/blog/v1/posts/abc",
+            "description": "Expected 400 or 404, never 500.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Sample response (illustrative)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/blog/v1/posts/abc",
+                "description": "Expected 400 or 404, never 500.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"detail\": \"Not found.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Request category detail (list-only viewset)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/blog/v1/categories/1",
+            "description": "Expected 404 because categories viewset implements list() only.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Sample response (illustrative)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{base_url}}/api/blog/v1/categories/1",
+                "description": "Expected 404 because categories viewset implements list() only.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"detail\": \"Not found.\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

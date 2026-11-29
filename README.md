@@ -73,8 +73,29 @@ without `--number`. Run an individual one explicitly,
 for example `python manage.py queries --number 41`.
 Restore the seeded data afterward with `python manage.py seed --clear`.
 
-## Admin
+## API
 
+All API URLs have no trailing slash.
+
+### Authentication
+
+| Method | URL | Description |
+|---|---|---|
+| POST | `/api/auths/v1/users/register` | Register a user |
+| POST | `/api/auths/v1/users/login` | Log in |
+| POST | `/api/auths/v1/token/refresh` | Refresh the access token |
+| GET | `/api/auths/v1/users/me` | View your profile |
+| PATCH | `/api/auths/v1/users/me` | Update your name |
+
+Login returns the tokens in these response headers:
+
+- `X-Access-Token`
+- `X-Refresh-Token`
+
+Send the access token with protected requests:
+
+```text
+Authorization: Bearer <access token>
 ```bash
 python manage.py createsuperuser
 python manage.py runserver
