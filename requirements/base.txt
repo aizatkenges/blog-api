@@ -3,3 +3,5 @@ djangorestframework
 python-decouple
 djangorestframework-simplejwt
 django-unfold==0.108.0
+redis
+celery[redis]
